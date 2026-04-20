@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 // import MovieCard from "../components/MovieCard";
 // import movies from "../data/movies";
 import MovieCard from "./moviecard";
+// @ts-ignore
 import api from "../services/api"
 // import movies from './layout/movies';
 // import axios from "axios";
 const Watchlist = () => {
-    const [movies,setMovies] = useState([]);
+    const [movies,setMovies]:any = useState([]);
     const loadMovies = async() =>{
-        await api.get("/watch/getAllMovies").then((res)=>{
+        await api.get("/watch/getAllMovies").then((res:any)=>{
                 const data = res;
                 setMovies(data.data)
                 console.log(data.data,movies,"MOVIES")
@@ -35,7 +36,7 @@ const Watchlist = () => {
         {/* {
         movies.length != 0 ? */}
              { movies.length != 0 ?
-             movies.map((movie) => (
+             movies.map((movie:any) => (
                 <MovieCard key={movie.id} movie={movie} />
                 // <>{movie.title}</>
               ))

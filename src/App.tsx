@@ -1,14 +1,14 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+// import { useState } from 'react'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from './assets/vite.svg'
+// import heroImg from './assets/hero.png'
 import AuthPage from './pages/auth'
 import './App.css'
 import Watchlist from './pages/watchlist'
 import Layout from './pages/layout/layout'
 
 function App() {
-  const [count, setCount] = useState(0)
+  // const [count, setCount] = useState(0)
   // function content (){
   //   if(sessionStorage.getItem('token') != undefined){
   //     <Layout children={Watchlist} />

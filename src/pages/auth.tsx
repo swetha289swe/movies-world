@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import axios from "axios";
 import Watchlist from "./watchlist";
 import Layout from "./layout/layout";
 import { Spin } from 'antd';
+// @ts-ignore
 import api from "../services/api";
 
 export default function AuthPage() {
@@ -10,10 +10,10 @@ export default function AuthPage() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = React.useState<boolean>(false);
   
-  const handleChange = (e) =>
+  const handleChange = (e:any) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e:any) => {
     e.preventDefault();
     try {
       if (isLogin) {
@@ -21,7 +21,7 @@ export default function AuthPage() {
         await api.post("/auth/login", {
           email: form.email,
           password: form.password,
-        }).then((res)=>{
+        }).then((res:any)=>{
           if(res.status == 200){
             const data = res.data.data;
             console.log(data,"DATA");
@@ -36,14 +36,14 @@ export default function AuthPage() {
       } else {
         setLoading(true);
 
-        await api.post("/auth/register", form).then((res)=>{
+        await api.post("/auth/register", form).then((res:any)=>{
           if(res.status == 200){
         setLoading(false);
           }
         })
         alert("Registered");
       }
-    } catch (err) {
+    } catch (err:any) {
       setLoading(false);
       alert(err.response?.data?.message || "Error");
     }

@@ -1,9 +1,11 @@
-import axios from "axios";
-import React from "react";
-import api from "../../services/api"
+// import axios from "axios";
+// import React from "react";
+// @ts-ignore
+import api from "../../services/api";
+
 export default function Sidebar() {
     const logout = async () =>{
-        await api.post("/auth/logout").then((res)=>{
+        await api.post("/auth/logout").then((res:any)=>{
             if(res.status == 200){
               const data = res.data.data;
               console.log(data,"DATA");

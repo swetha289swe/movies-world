@@ -1,6 +1,6 @@
-import React from "react";
+// import React from "react";
 
-const MovieCard = ({ movie }) => {
+const MovieCard = ({ movie }:any) => {
   return (
     <div className="card">
       {/* <img src={movie.image} alt={movie.title} /> */}
@@ -18,7 +18,7 @@ const MovieCard = ({ movie }) => {
          • {movie.releaseYear}
       </p>
       <p className="text-lime-400">
-         •  { movie.genres.map((moviegenre,i) => (
+         •  { movie.genres.map((moviegenre:any,i:any) => (
                 <>{moviegenre}{i < movie.genres.length -1 ? <>/</> : <></> }</>
               ))}
             </p>
