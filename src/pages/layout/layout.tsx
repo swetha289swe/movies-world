@@ -12,7 +12,7 @@ const Layout = ({ children }:any) => {
       <div className="main">
         <Header />
         <Watchlist />
-        {/* <div className="content">{children}</div> */}
+        <div className="content">{children}</div>
         
       </div>
     </div>

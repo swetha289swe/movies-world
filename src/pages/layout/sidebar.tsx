@@ -2,6 +2,7 @@
 // import React from "react";
 // @ts-ignore
 import { useNavigate } from "react-router-dom";
+// @ts-ignore
 import api from "../../services/api";
 
 export default function Sidebar() {
