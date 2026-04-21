@@ -45,6 +45,7 @@ export default function AuthPage() {
           }
         })
         alert("Registered");
+        setIsLogin(true);
       }
     } catch (err:any) {
       setLoading(false);
