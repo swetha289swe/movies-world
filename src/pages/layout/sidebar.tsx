@@ -1,16 +1,19 @@
 // import axios from "axios";
 // import React from "react";
 // @ts-ignore
+import { useNavigate } from "react-router-dom";
 import api from "../../services/api";
 
 export default function Sidebar() {
+  const navigate = useNavigate();
     const logout = async () =>{
         await api.post("/auth/logout").then((res:any)=>{
             if(res.status == 200){
               const data = res.data.data;
               console.log(data,"DATA");
               sessionStorage.removeItem('token')
-              window.location.reload();
+              // window.location.reload();
+              navigate("/");
             }
         });
     };
@@ -26,7 +29,7 @@ export default function Sidebar() {
         <p>History</p>
       </div>
         <button className="upgrade" onClick={logout} >Logout</button>
-      <button className="upgrade">Upgrade to 4K</button>
+      {/* <button className="upgrade">Upgrade to 4K</button> */}
     </div>
   );
 };

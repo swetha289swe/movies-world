@@ -4,12 +4,15 @@ import Layout from "./layout/layout";
 import { Spin } from 'antd';
 // @ts-ignore
 import api from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = React.useState<boolean>(false);
-  
+  const navigate = useNavigate();
+
+
   const handleChange = (e:any) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -27,8 +30,8 @@ export default function AuthPage() {
             console.log(data,"DATA");
             sessionStorage.setItem('token',data.token);
             setLoading(false);
-            window.location.reload();
-
+            // window.location.reload();
+            navigate("/dashboard");
           }
           console.log(res)
         })

@@ -6,6 +6,8 @@ import AuthPage from './pages/auth'
 import './App.css'
 import Watchlist from './pages/watchlist'
 import Layout from './pages/layout/layout'
+import { Route, Routes, useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -17,14 +19,23 @@ function App() {
 
   //   }
   // }
+  const navigate  = useNavigate();
+  useEffect(() => {
+    if(sessionStorage.getItem('token') != undefined ){
+      navigate('/dashboard')
+    }else{
+      navigate('/');
+    }
+  })
   return (
     <>
     {/* <div className="bg-red-500 text-white p-4">Working</div> */}
     <div>
-{sessionStorage.getItem('token') != undefined ? 
-      <Layout children={Watchlist} />
-:  <AuthPage/>
-}
+     <Routes>
+     <Route path="/" element={<AuthPage/>} />
+     <Route path="/dashboard" element={<Layout children={Watchlist} />} />
+     </Routes>
+
     </div>
       {/* <section id="center">
         <div className="hero">

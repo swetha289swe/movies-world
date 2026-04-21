@@ -13,7 +13,7 @@ const Layout = ({ children }:any) => {
         <Header />
         <Watchlist />
         {/* <div className="content">{children}</div> */}
-        <Layout children={children} />
+        
       </div>
     </div>
   );
